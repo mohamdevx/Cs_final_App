@@ -1,8 +1,7 @@
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
+import { TouchableOpacity, Text, View, StyleSheet } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
-import { colors, typography, spacing, radius, shadows } from '../theme';
+import { COLORS, SPACING, RADIUS, FONTS, SIZES } from '../constants';
 
 interface ButtonPrimaryProps {
   label: string;
@@ -18,40 +17,49 @@ const ButtonPrimary: React.FC<ButtonPrimaryProps> = ({
   return (
     <TouchableOpacity 
       style={styles.button} 
-      activeOpacity={0.9} 
+      activeOpacity={0.92} 
       onPress={onPress}
     >
-      <LinearGradient
-        colors={colors.button.primaryGradient}
-        style={styles.gradient}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-      >
-        <Text style={styles.text}>{label}</Text>
-        <Icon name={icon} size={20} color={colors.text.dark} />
-      </LinearGradient>
+      <Text style={styles.text}>{label}</Text>
+      <View style={styles.iconPill}>
+        <Icon name={icon} size={18} color={COLORS.textInverse} />
+      </View>
     </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
   button: {
-    marginBottom: spacing.lg,
-    borderRadius: radius['3xl'],
-    overflow: 'hidden',
-    ...shadows.xl,
-  },
-  gradient: {
+    width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: spacing.lg,
-    paddingHorizontal: spacing['2xl'],
+    justifyContent: 'space-between',
+    marginBottom: SPACING.lg,
+    borderRadius: RADIUS.xxxl,
+    backgroundColor: COLORS.surface,
+    paddingVertical: SPACING.lg,
+    paddingHorizontal: SPACING.xxl,
+    borderWidth: 1,
+    borderColor: 'rgba(26, 71, 42, 0.12)',
+    shadowColor: 'rgba(9, 32, 20, 0.35)',
+    shadowOffset: { width: 0, height: 14 },
+    shadowOpacity: 0.25,
+    shadowRadius: 20,
+    elevation: 10,
   },
   text: {
-    ...typography.buttonText,
-    color: colors.text.dark,
-    marginRight: spacing.md,
+    fontSize: SIZES.medium,
+    fontFamily: FONTS.semiBold,
+    color: COLORS.primary,
+    fontWeight: '600',
+  },
+  iconPill: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: COLORS.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
 
